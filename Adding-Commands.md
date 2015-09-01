@@ -2,7 +2,8 @@
 
 1. At the top of 'InsomBot/insombot/index.js' add any required packages.
 
-2. Add your command to the `this.triggers` object (Note this is also where you can edit the triggers):
+2. Add your command to the `this.triggers` object (Note this is also where you can edit the triggers):  
+
     var InsomBot = function() {  
         this.triggers = {  
             "!giphy": "Giphy",  
