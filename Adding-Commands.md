@@ -4,14 +4,16 @@
 
 2. Add your command to the `this.triggers` object (Note this is also where you can edit the triggers):  
 
-```var InsomBot = function() {  
+```javascript
+var InsomBot = function() {  
     this.triggers = {  
         "!giphy": "Giphy",  
         "!img": "Imgur",  
         "!define": "Urban",  
         "!commands": "Commands"  
     }  
-};```
+};
+```
 
 3. Create a method that corresponds to the object key list. For example, the object key `!commands` has a value of `Commands`, so we create the method:
 
