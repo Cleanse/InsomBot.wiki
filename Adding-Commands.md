@@ -1,25 +1,33 @@
 # Adding/Editing Commands
 
-At the top of 'InsomBot/insombot/index.js' add any required packages.
+Before you `npm install` (or `sudo npm install`):  
 
-Add your command to the `this.triggers` object (Note this is also where you can edit the triggers):  
+1. At the top of 'InsomBot/insombot/index.js' add your new module (ex. `MyModule`).
+
 ```javascript
-var InsomBot = function() {  
-    this.triggers = {  
-        "!giphy": "Giphy",  
-        "!img": "Imgur",  
-        "!define": "Urban",  
-        "!commands": "Commands"  
-    }  
+var env = require('../../config.json'),
+    Help = require('./Help.js'),
+    Imgur = require('./Imgur.js'),
+    Giphy = require('./Giphy.js'),
+    Urban = require('./Urban.js'),
+    MyAddition = require('./MyModule.js');
+
+var InsomBot = function () {
+    this.keywords = env.keywords;
+    this.Help = new Help;
+    this.Imgur = new Imgur;
+    this.Giphy = new Giphy;
+    this.Urban = new Urban;
+    this.MyModule = new MyModule;
 };
 ```
-Create a method that corresponds to the object key list. For example, the object key `!commands` has a value of `Commands`, so we create the method:
+
+Open `MyModule.js` and be sure if has the function:
 
 ```javascript
-InsomBot.prototype.Commands = function(keyword, message, callback)
+MyModule.prototype.Message = function(keyword, message, callback)
 {
-    var commandsAvailable = this.getKeywords(this.triggers);
-
-    return callback("Commands available: " + commandsAvailable);
-};
+    //dostuff
+    return callback(stuff_you_want_to_return);
+}
 ```
