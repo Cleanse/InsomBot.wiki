@@ -22,7 +22,7 @@ var InsomBot = function () {
 };
 ```
 
-Open `MyModule.js` and be sure if has the function:
+Open `MyModule.js` and be sure if has the function `Message` so it can automatically be called:
 
 ```javascript
 MyModule.prototype.Message = function(keyword, message, callback)
